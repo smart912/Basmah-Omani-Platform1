@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>منصّة بصمة عُمانية | Basmah Omani Platform</title>
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+<style>
+body {
+  background-image: linear-gradient(rgba(8,8,12,0.55), rgba(8,8,12,0.55)),
+    url('https://upload.wikimedia.org/wikipedia/commons/f/f0/Bahla_Fort.jpg');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  font-family: 'Noto Naskh Arabic','Roboto',sans-serif;
+  margin: 0;
+  transition: all 0.5s ease-in-out;
+}
+input::placeholder { color: rgba(255,255,255,0.7); }
+.nav-item { cursor: pointer; padding: 0.5rem 1rem; font-weight: 600; }
+.nav-item:hover { background-color: rgba(255,255,255,0.2); }
+.fade { transition: opacity 0.4s ease-in-out; }
+
+/* Fade-in عند تحميل الصفحة */
+.fade-in {
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeInUp 0.6s forwards;
+}
+@keyframes fadeInUp {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* زر إرسال متحرك */
+#contactBtn {
+  transition: all 0.3s ease;
+}
+#contactBtn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+}
+#contactBtn:active {
+  transform: scale(0.98);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+
+/* حركة للعناوين عند المرور */
+h1:hover, h2:hover, h3:hover, h4:hover {
+  transform: translateY(-3px);
+  transition: transform 0.3s ease;
+}
+</style>
+</head>
+<body class="min-h-screen flex flex-col items-center p-6">
+
+<!-- شعار سلطنة عمان واسم المنصة -->
+<header class="w-full max-w-7xl flex flex-col items-center text-white mb-8 relative z-10">
+  
+    <div class="flex flex-col items-start ml-4">
+      <h1 id="title" class="text-4xl font-extrabold fade fade-in">منصّة بصمة عُمانية</h1>
+      <p id="subtitle" class="text-white text-opacity-80 text-lg mt-1 fade fade-in">
+        توثيق وتعزيز جهود صون وإحياء العمارة العُمانية التقليدية
+      </p>
+    </div>
+  </div>
+
+  <!-- شريط الأقسام -->
+  <nav class="mt-6 w-full bg-white bg-opacity-20 rounded-xl overflow-hidden fade-in">
+    <ul class="flex flex-row-reverse justify-center gap-4 py-2 text-white">
+      <li class="nav-item" id="navSuppliers">موردو المواد التقليدية</li>
+      <li class="nav-item" id="navCompanies">أصحاب الشركات</li>
+      <li class="nav-item" id="navSuccess">التجارب وقصص النجاح</li>
+      <li class="nav-item" id="navDesigns">النماذج والتصاميم</li>
+      <li class="nav-item" id="navRegulations">الاشتراطات والضوابط</li>
+      <li class="nav-item" id="navSearch">البحث</li>
+    </ul>
+  </nav>
+</header>
+
+<!-- المحتوى الرئيسي -->
+<main id="content" class="w-full max-w-7xl flex-grow p-8 grid grid-cols-1 lg:grid-cols-3 gap-6 text-white">
+  <section class="lg:col-span-1 bg-white bg-opacity-5 rounded-xl p-6 fade-in">
+    <h2 id="aboutTitle" class="text-lg font-bold mb-2">عن المنصّة</h2>
+    <p id="aboutDesc" class="text-sm text-white text-opacity-90 leading-relaxed">
+      منصّة تفاعلية تربط الجهات المعنية بالعمارة التراثية وتدعم حفظ الهوية المعمارية الوطنية.
+    </p>
+  </section>
+  <section id="sections" class="lg:col-span-2 grid grid-cols-1 md:grid-cols-2 gap-4 fade-in">
+    <article class="bg-white bg-opacity-10 p-5 rounded-xl backdrop-blur-sm border border-white border-opacity-10 fade-in">
+      <h4 class="font-bold text-lg section-title">موردو المواد التقليدية</h4>
+      <p class="text-sm mt-2 text-right section-desc">دليل للموردين المعتمدين للمواد وفق المواصفات المعتمدة.</p>
+    </article>
+    <article class="bg-white bg-opacity-10 p-5 rounded-xl backdrop-blur-sm border border-white border-opacity-10 fade-in">
+      <h4 class="font-bold text-lg section-title">أصحاب الشركات</h4>
+      <p class="text-sm mt-2 text-right section-desc">قاعدة بيانات الشركات المرخّصة والمتخصصة في الترميم.</p>
+    </article>
+    <article class="bg-white bg-opacity-10 p-5 rounded-xl backdrop-blur-sm border border-white border-opacity-10 fade-in">
+      <h4 class="font-bold text-lg section-title">التجارب وقصص النجاح</h4>
+      <p class="text-sm mt-2 text-right section-desc">عرض المبادرات والمشروعات الناجحة وتوثيق الخبرات.</p>
+    </article>
+    <article class="bg-white bg-opacity-10 p-5 rounded-xl backdrop-blur-sm border border-white border-opacity-10 fade-in">
+      <h4 class="font-bold text-lg section-title">النماذج والتصاميم</h4>
+      <p class="text-sm mt-2 text-right section-desc">مكتبة رقمية للنماذج المعمارية العُمانية.</p>
+    </article>
+    <article class="bg-white bg-opacity-10 p-5 rounded-xl backdrop-blur-sm border border-white border-opacity-10 fade-in">
+      <h4 class="font-bold text-lg section-title">الاشتراطات والضوابط</h4>
+      <p class="text-sm mt-2 text-right section-desc">الإرشادات والمعايير الفنية والإدارية.</p>
+    </article>
+    <article class="bg-white bg-opacity-10 p-5 rounded-xl backdrop-blur-sm border border-white border-opacity-10 fade-in">
+      <h4 class="font-bold text-lg section-title">البحث</h4>
+      <p class="text-sm mt-2 text-right section-desc">أداة تفاعلية للوصول إلى الموردين والشركات والنماذج.</p>
+    </article>
+  </section>
+
+  <!-- قسم الاستفسار -->
+  <section id="contactSection" class="lg:col-span-3 bg-white bg-opacity-10 rounded-xl p-6 backdrop-blur-sm border border-white border-opacity-10 text-white mt-6 fade-in">
+    <h3 id="contactTitle" class="text-xl font-bold mb-2">للاستفسار</h3>
+    <p id="contactDesc" class="mb-4">يمكنك كتابة استفسارك هنا وسنرد عليك عبر البريد الإلكتروني:</p>
+    <form class="flex flex-col md:flex-row gap-3">
+      <input type="text" id="contactInput" placeholder="اكتب استفسارك هنا..." class="flex-grow p-3 rounded-md text-black outline-none" />
+      <button type="submit" id="contactBtn" class="bg-white text-black font-semibold rounded-md px-4 py-3 hover:bg-gray-300 transition-all shadow-md">أرسل</button>
+    </form>
+    <p class="mt-3 text-sm text-white text-opacity-80">
+      أو تواصل معنا مباشرة عبر البريد: <a href="mailto:info@heritage-oman.om" id="contactEmail" class="underline">info@heritage-oman.om</a>
+    </p>
+  </section>
+</main>
+
+<!-- Footer -->
+<footer class="w-full max-w-7xl text-white text-opacity-80 text-sm px-6 py-4 border-t border-white border-opacity-10 flex flex-col lg:flex-row flex-row-reverse items-center justify-between gap-2 fade-in">
+  <div class="flex flex-col lg:flex-row gap-4 items-center">
+    <span id="footerCopy">© 2025 سلطنة عمان /وزارة التراث والسياحة</span>
+    <a href="mailto:info@heritage-oman.om" id="footerEmail" class="underline text-white text-opacity-80 text-sm">info@heritage-oman.om</a>
+  </div>
+  <button id="langSwitch" class="px-4 py-2 bg-white bg-opacity-20 hover:bg-opacity-30 rounded-md text-white text-sm transition-all">English</button>
+</footer>
+
+<!-- JavaScript للغة -->
+<script>
+// الكود الخاص بتبديل اللغة يبقى كما هو بدون تغيير
+const langSwitch = document.getElementById('langSwitch');
+let isArabic = true;
+
+const navSuppliers = document.getElementById('navSuppliers');
+const navCompanies = document.getElementById('navCompanies');
+const navSuccess = document.getElementById('navSuccess');
+const navDesigns = document.getElementById('navDesigns');
+const navRegulations = document.getElementById('navRegulations');
+const navSearch = document.getElementById('navSearch');
+
+const contactTitle = document.getElementById('contactTitle');
+const contactDesc = document.getElementById('contactDesc');
+const contactInput = document.getElementById('contactInput');
+const contactBtn = document.getElementById('contactBtn');
+
+langSwitch.addEventListener('click', () => {
+  const html = document.documentElement;
+  const fadeEls = document.querySelectorAll('.fade');
+  fadeEls.forEach(el => el.style.opacity = '0');
+
+  setTimeout(() => {
+    if (isArabic) {
+      html.lang = 'en'; html.dir = 'ltr';
+      document.getElementById('title').textContent = 'Basmah Omani Platform';
+      document.getElementById('subtitle').textContent = 'Documenting and promoting the conservation of traditional Omani architecture.';
+      document.getElementById('aboutTitle').textContent = 'About the Platform';
+      document.getElementById('aboutDesc').textContent = 'An interactive hub connecting stakeholders and supporting the preservation of Omani architectural heritage.';
+      navSuppliers.textContent = 'Suppliers of Traditional Materials';
+      navCompanies.textContent = 'Restoration Companies';
+      navSuccess.textContent = 'Success Stories';
+      navDesigns.textContent = 'Designs & Models';
+      navRegulations.textContent = 'Regulations & Standards';
+      navSearch.textContent = 'Search';
+      const titles = ['Suppliers of Traditional Materials','Restoration Companies','Success Stories','Designs & Models','Regulations & Standards','Search'];
+      const descs = ['A directory of approved suppliers according to national standards.','Database of licensed companies specialized in restoration.','Showcase of successful projects and documented experiences.','A digital library of Omani architectural designs.','Technical and administrative guidelines for restoration projects.','An interactive tool to find suppliers, companies, and models.'];
+      document.querySelectorAll('.section-title').forEach((el,i)=>el.textContent=titles[i]);
+      document.querySelectorAll('.section-desc').forEach((el,i)=>el.textContent=descs[i]);
+      contactTitle.textContent = 'For Inquiries';
+      contactDesc.textContent = 'You can write your inquiry here and we will respond via email:';
+      contactInput.placeholder = 'Write your inquiry here...';
+      contactBtn.textContent = 'Send';
+      langSwitch.textContent = 'العربية';
+      document.getElementById('footerCopy').textContent = '© 2025 Sultanate of Oman /Ministry of Heritage and Tourism';
+    } else {
+      html.lang = 'ar'; html.dir = 'rtl';
+      document.getElementById('title').textContent = 'منصّة بصمة عُمانية';
+      document.getElementById('subtitle').textContent = 'توثيق وتعزيز جهود صون وإحياء العمارة العُمانية التقليدية';
+      document.getElementById('aboutTitle').textContent = 'عن المنصّة';
+      document.getElementById('aboutDesc').textContent = 'منصّة تفاعلية تربط الجهات المعنية بالعمارة التراثية وتدعم حفظ الهوية المعمارية الوطنية.';
+      navSuppliers.textContent = 'موردو المواد التقليدية';
+      navCompanies.textContent = 'أصحاب الشركات';
+      navSuccess.textContent = 'التجارب وقصص النجاح';
+      navDesigns.textContent = 'النماذج والتصاميم';
+      navRegulations.textContent = 'الاشتراطات والضوابط';
+      navSearch.textContent = 'البحث';
+      const titles = ['موردو المواد التقليدية','أصحاب الشركات','التجارب وقصص النجاح','النماذج والتصاميم','الاشتراطات والضوابط','البحث'];
+      const descs = ['دليل للموردين المعتمدين للمواد وفق المواصفات المعتمدة.','قاعدة بيانات الشركات المرخّصة والمتخصصة في الترميم.','عرض المبادرات والمشروعات الناجحة وتوثيق الخبرات.','مكتبة رقمية للنماذج المعمارية العُمانية.','الإرشادات والمعايير الفنية والإدارية.','أداة تفاعلية للوصول إلى الموردين والشركات والنماذج.'];
+      document.querySelectorAll('.section-title').forEach((el,i)=>el.textContent=titles[i]);
+      document.querySelectorAll('.section-desc').forEach((el,i)=>el.textContent=descs[i]);
+      contactTitle.textContent = 'للاستفسار';
+      contactDesc.textContent = 'يمكنك كتابة استفسارك هنا وسنرد عليك عبر البريد الإلكتروني:';
+      contactInput.placeholder = 'اكتب استفسارك هنا...';
+      contactBtn.textContent = 'أرسل';
+      langSwitch.textContent = 'English';
+      document.getElementById('footerCopy').textContent = '© 2025 سلطنة عمان /وزارة التراث والسياحة';
+    }
+    fadeEls.forEach(el => el.style.opacity='1');
+    isArabic = !isArabic;
+  }, 300);
+});
+</script>
+</body>
+</html>
